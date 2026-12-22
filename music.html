@@ -1,201 +1,184 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RED GOAT MUSIC</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="music-app">
-      <aside class="music-sidebar">
-        <h2>🐐 RED GOAT</h2>
-        <h3>MUSIC</h3>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-        <a href="index.html">🏠 School Home</a>
-        <a href="music.html">🎵 Music Home</a>
-        <a href="#library">📀 Library</a>
-        <a href="#player">🎧 Player</a>
-      </aside>
+<body class="rg-body">
 
-      <main class="music-main">
-        <header class="music-header">
-          <h1>RED GOAT MUSIC</h1>
-          <input
-            type="search"
-            id="musicSearch"
-            placeholder="Search music..."
-            aria-label="Search music"
-          />
+<div class="rg-app">
+
+    <aside class="rg-sidebar">
+        <h2 class="rg-logo">🐐 RED GOAT</h2>
+        <p class="rg-subtitle">MUSIC</p>
+
+        <a class="active" href="music.html">⌂ Home</a>
+        <a href="#library">♫ YouTube Music</a>
+        <a href="index.html">🏫 School Home</a>
+    </aside>
+
+    <main class="rg-content">
+        
+        <header class="rg-header">
+            <div>
+                <p class="rg-welcome">WELCOME TO YOUR MUSIC WORLD</p>
+                <h1>RED GOAT MUSIC 🐐</h1>
+                <p class="rg-description">
+                    Discover music. Explore artists. Enjoy the sound.
+                </p>
+            </div>
+        
+            <div class="rg-dashboard-icon">🎧</div>
+        </header>
+        
+        <section class="rg-dashboard">
+            <div class="rg-stat-card">
+                <span>🎵</span>
+                <h2>6</h2>
+                <p>Music Categories</p>
+            </div>
+        
+            <div class="rg-stat-card">
+                <span>⭐</span>
+                <h2>4</h2>
+                <p>Featured Artists</p>
+            </div>
+        
+            <div class="rg-stat-card">
+                <span>▶</span>
+                <h2>YouTube</h2>
+                <p>Music Platform</p>
+            </div>
+        </section>
+        
+        <header class="rg-header">
+            <div>
+                <p class="rg-welcome">WELCOME TO</p>
+                <h1>RED GOAT MUSIC</h1>
+                <p class="rg-description">Your music. Your world.</p>
+            </div>
         </header>
 
-        <section>
-          <h2>Discover Music</h2>
-          <div class="music-categories">
-            <button
-              type="button"
-              data-category-filter="All"
-              aria-pressed="true"
-            >
-              All
-            </button>
-            <button
-              type="button"
-              data-category-filter="Afrobeat"
-              aria-pressed="false"
-            >
-              Afrobeat
-            </button>
-            <button
-              type="button"
-              data-category-filter="Amapiano"
-              aria-pressed="false"
-            >
-              Amapiano
-            </button>
-            <button
-              type="button"
-              data-category-filter="Hip Hop"
-              aria-pressed="false"
-            >
-              Hip Hop
-            </button>
-            <button
-              type="button"
-              data-category-filter="Gospel"
-              aria-pressed="false"
-            >
-              Gospel
-            </button>
-            <button
-              type="button"
-              data-category-filter="Bongo Flava"
-              aria-pressed="false"
-            >
-              Bongo Flava
-            </button>
-            <button
-              type="button"
-              data-category-filter="R&amp;B"
-              aria-pressed="false"
-            >
-              R&amp;B
-            </button>
-            <button
-              type="button"
-              data-category-filter="Reggae"
-              aria-pressed="false"
-            >
-              Reggae
-            </button>
-            <button
-              type="button"
-              data-category-filter="Dancehall"
-              aria-pressed="false"
-            >
-              Dancehall
-            </button>
-            <button
-              type="button"
-              data-category-filter="Pop"
-              aria-pressed="false"
-            >
-              Pop
-            </button>
-          </div>
+        <section class="rg-hero">
+            <div>
+                <span>RED GOAT EXCLUSIVE</span>
+                <h2>Feel The Music.</h2>
+                <p>Enjoy music from your YouTube playlist.</p>
+            </div>
+            <div class="rg-hero-icon">🎧</div>
         </section>
+        
+        <section class="rg-categories">
+            <h2 class="rg-heading">Explore Music Genres</h2>
+        
+            <div class="rg-genre-list">
+                <button onclick="openGenre('Afrobeat')">🔥 Afrobeat</button>
+                <button onclick="openGenre('Bongo Flava')">🎵 Bongo Flava</button>
+                <button onclick="openGenre('Amapiano')">🎧 Amapiano</button>
+                <button onclick="openGenre('Gospel')">🙏 Gospel</button>
+                <button onclick="openGenre('Hip Hop')">🎤 Hip Hop</button>
+                <button onclick="openGenre('R&B')">❤️ R&B</button>
+            </div>
+        </section>
+        
+<section class="rg-artists">
+    <h2 class="rg-heading">Popular Artists</h2>
+
+    <div class="rg-artist-grid">
+
+        <div class="rg-artist-card">
+            <div class="rg-artist-icon">🎤</div>
+            <h3>Diamond Platnumz</h3>
+            <button onclick="searchArtist('pop smoke')">
+                Explore Songs
+            </button>
+        </div>
+
+        <div class="rg-artist-card">
+            <div class="rg-artist-icon">🎵</div>
+            <h3>Harmoniz</h3>
+            <button onclick="searchArtist('nle choppa')"> ('omah lay')"> ('roddy ricch')">
+                Explore Songs
+            </button>
+        </div>
+
+        <div class="rg-artist-card">
+            <div class="rg-artist-icon">🎧</div>
+            <h3>travis scott</h3>
+            <button onclick="searchArtist('travis scott')">
+                Explore Songs
+            </button>
+        </div>
+
+        <div class="rg-artist-card">
+            <div class="rg-artist-icon">⭐</div>
+            <h3>NEMZZZ</h3>
+            <button onclick="searchArtist('roddy ricch')">
+                Explore Songs
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section class="rg-recent">
+    <h2 class="rg-heading">Recently Added Music</h2>
+
+    <div class="rg-recent-card">
+        <div class="rg-recent-icon">🎵</div>
+        <div>
+            <h3>Latest Music Collection</h3>
+            <p>Listen to the latest music from RED GOAT.</p>
+        </div>
+        <a href="https://www.youtube.com/playlist?list=PLNV_HbYsIf3o"
+           target="_blank" rel="noopener noreferrer">
+            PLAY MUSIC
+        </a>
+    </div>
+</section>
 
         <section id="library">
-          <h2>Music Library</h2>
+            <h2 class="rg-heading">My YouTube Playlist</h2>
+            
+            <div class="rg-search">
+                <input
+                    type="text"
+                    id="musicSearch"
+                    placeholder="Search music..."
+                >
+                <button onclick="searchMusic()">SEARCH</button>
+            </div>
+            
+            <p id="searchMessage"></p>
+            
 
-          <div class="music-library" id="musicList">
-            <article class="music-card" data-category="Afrobeat">
-              <div class="music-cover">🎵</div>
-              <h3>Afrobeat Instrumental</h3>
-              <p>Afrobeat</p>
-              <button type="button" data-play-song>▶ Play</button>
-              <audio src="music/afrobeat.mp3" preload="none"></audio>
-            </article>
-
-            <article class="music-card" data-category="Amapiano">
-              <div class="music-cover">🎹</div>
-              <h3>Amapiano Instrumental</h3>
-              <p>Amapiano</p>
-              <button type="button" data-play-song>▶ Play</button>
-              <audio src="music/amapiano.mp3" preload="none"></audio>
-            </article>
-
-            <article class="music-card" data-category="Hip Hop">
-              <div class="music-cover">🎤</div>
-              <h3>Hip Hop Instrumental</h3>
-              <p>Hip Hop</p>
-              <button type="button" data-play-song>▶ Play</button>
-              <audio src="music/hiphop.mp3" preload="none"></audio>
-            </article>
-
-            <article class="music-card" data-category="Gospel">
-              <div class="music-cover">🎼</div>
-              <h3>Gospel Instrumental</h3>
-              <p>Gospel</p>
-              <button type="button" data-play-song>▶ Play</button>
-              <audio src="music/gospel.mp3" preload="none"></audio>
-            </article>
-
-            <article class="music-card" data-category="Bongo Flava">
-              <div class="music-cover">🎧</div>
-              <h3>Bongo Flava Instrumental</h3>
-              <p>Bongo Flava</p>
-              <button type="button" data-play-song>▶ Play</button>
-              <audio src="music/bongo.mp3" preload="none"></audio>
-            </article>
-
-            <article class="music-card" data-category="R&B">
-              <div class="music-cover">💿</div>
-              <h3>R&B Instrumental</h3>
-              <p>R&B</p>
-              <button type="button" data-play-song>▶ Play</button>
-              <audio src="music/rnb.mp3" preload="none"></audio>
-            </article>
-
-            <article class="music-card" data-category="Reggae">
-              <div class="music-cover">🌴</div>
-              <h3>Reggae Instrumental</h3>
-              <p>Reggae</p>
-              <button type="button" data-play-song>▶ Play</button>
-              <audio src="music/reggae.mp3" preload="none"></audio>
-            </article>
-
-            <article class="music-card" data-category="Dancehall">
-              <div class="music-cover">🔥</div>
-              <h3>Dancehall Instrumental</h3>
-              <p>Dancehall</p>
-              <button type="button" data-play-song>▶ Play</button>
-              <audio src="music/dancehall.mp3" preload="none"></audio>
-            </article>
-
-            <article class="music-card" data-category="Pop">
-              <div class="music-cover">⭐</div>
-              <h3>Pop Instrumental</h3>
-              <p>Pop</p>
-              <button type="button" data-play-song>▶ Play</button>
-              <audio src="music/pop.mp3" preload="none"></audio>
-            </article>
-          </div>
+            <div class="youtube-music">
+                <iframe
+                src="https://www.youtube.com/embed/videoseries?list=PLNV_HbYsIf3o"
+                title="RED GOAT MUSIC"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+            </div>
         </section>
 
-        <section class="music-player" id="player">
-          <h2 id="nowPlaying">RED GOAT MUSIC PLAYER</h2>
-          <audio id="mainAudio" controls preload="none"></audio>
-          <p
-            class="music-status"
-            id="musicStatus"
-            role="status"
-            aria-live="polite"
-          ></p>
-        </section>
-      </main>
-    </div>
+    </main>
+    <footer class="rg-footer">
+        <h3>🐐 RED GOAT MUSIC</h3>
+        <p>Your music. Your world.</p>
+        <p>© 2026 RED GOAT. All Rights Reserved.</p>
+    </footer>
+</div>
 
-    <script src="script.js" defer></script>
-  </body>
+<script src="script.js"></script>
+</body>
 </html>
+<h2 class="rg-heading">My YouTube Playlist</h2>
+
+
+
