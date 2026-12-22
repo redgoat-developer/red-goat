@@ -1,39 +1,81 @@
+const registrationForm = document.querySelector("#registrationForm");
 
-function playSong(button) {
-    const songCard = button.closest(".rg-song");
-    const songAudio = songCard.querySelector("audio");
-    const mainAudio = document.getElementById("mainAudio");
-    const nowPlaying = document.getElementById("nowPlaying");
+if (registrationForm) {
+  const formStatus = document.querySelector("#formStatus");
 
-    const source = songAudio.querySelector("source");
+  registrationForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    formStatus.textContent =
+      "This demo form is not connected to a submission service. Please contact the school to complete your application.";
+  });
+}
 
-    if (!source || !source.getAttribute("src")) {
-        alert("Please add an MP3 file first.");
-        return;
+const musicList = document.querySelector("#musicList");
+
+if (musicList) {
+  const musicCards = [...musicList.querySelectorAll(".music-card")];
+  const searchInput = document.querySelector("#musicSearch");
+  const categoryButtons = document.querySelectorAll("[data-category-filter]");
+  const mainAudio = document.querySelector("#mainAudio");
+  const nowPlaying = document.querySelector("#nowPlaying");
+  const musicStatus = document.querySelector("#musicStatus");
+  let selectedCategory = "All";
+  let searchTerm = "";
+
+  function filterMusic() {
+    musicCards.forEach((card) => {
+      const matchesCategory =
+        selectedCategory === "All" ||
+        card.dataset.category === selectedCategory;
+      const matchesSearch = card.textContent.toLowerCase().includes(searchTerm);
+
+      card.hidden = !matchesCategory || !matchesSearch;
+    });
+  }
+
+  categoryButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedCategory = button.dataset.categoryFilter;
+
+      categoryButtons.forEach((categoryButton) => {
+        categoryButton.setAttribute(
+          "aria-pressed",
+          String(categoryButton === button),
+        );
+      });
+
+      filterMusic();
+    });
+  });
+
+  searchInput.addEventListener("input", () => {
+    searchTerm = searchInput.value.trim().toLowerCase();
+    filterMusic();
+  });
+
+  musicList.addEventListener("click", (event) => {
+    const playButton = event.target.closest("[data-play-song]");
+
+    if (!playButton) {
+      return;
     }
 
-    mainAudio.src = source.getAttribute("src");
-    nowPlaying.textContent =
-        songCard.querySelector("h3").textContent;
+    const card = playButton.closest(".music-card");
+    const songAudio = card.querySelector("audio");
+    const source = songAudio.getAttribute("src");
 
-    mainAudio.play();
-}
+    if (!source) {
+      musicStatus.textContent =
+        "Add an MP3 file for this track before playing it.";
+      return;
+    }
 
-function filterMusic(category) {
-    document.querySelectorAll(".rg-song").forEach(song => {
-        song.style.display =
-            category === "All" ||
-            song.dataset.category === category
-            ? "block" : "none";
+    mainAudio.src = source;
+    nowPlaying.textContent = card.querySelector("h3").textContent;
+    musicStatus.textContent = "";
+    mainAudio.play().catch(() => {
+      musicStatus.textContent =
+        "This track is not available yet. Add the MP3 file to the music folder.";
     });
+  });
 }
-
-document.getElementById("musicSearch").addEventListener("input", function() {
-    const search = this.value.toLowerCase();
-
-    document.querySelectorAll(".rg-song").forEach(song => {
-        song.style.display =
-            song.textContent.toLowerCase().includes(search)
-            ? "block" : "none";
-    });
-});
